@@ -5,6 +5,7 @@ __pycache__/
 .pytest_cache/
 .ipynb_checkpoints/
 *.log
+docs/
 
 # Jeux volumineux et résultats régénérables
 data/*.csv

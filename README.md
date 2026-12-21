@@ -12,7 +12,6 @@ Projet de data mining sur les parties d'échecs Lichess : analyse des ouvertures
 | `src/research/evaluation/` | Comparaison des modèles et évaluation des expériences |
 | `src/research/rapports/` | Génération des notebooks et des rapports |
 | `notebooks/` | Notebooks du projet et annexes |
-| `docs/` | Rapport, audit du cours et rapport PDF |
 | `results/` | Synthèses des expériences complémentaires |
 | `tests/` | Tests automatisés |
 | `data/` | Exemple PGN ; emplacement local des jeux à télécharger |
@@ -39,5 +38,3 @@ Les notebooks conservent des sorties illustratives de l'étude d'origine. Pour l
 Le pipeline suit les étapes KDD : sélection, diagnostic et nettoyage, transformation, analyse des ouvertures, clustering des répertoires, puis évaluation. Les associations observées entre une ouverture et une victoire ne démontrent pas un effet causal. Les extraits Lichess utilisés dans le projet proviennent de préfixes mensuels non aléatoires ; ils ne représentent pas nécessairement toute la population de joueurs.
 
 Une expérience complémentaire prédit le résultat après 10 coups complets. Sur le test de novembre réservé, le modèle atteint 54,23 % d'accuracy et 0,400 de F1 macro ; il retrouve 153 des 1 699 parties nulles. Voir [le rapport détaillé](results/test_novembre_2026.md) et les [essais XGBoost et CatBoost](results/xgboost_catboost.md). Le test de novembre a été utilisé : il ne doit pas servir à choisir un nouveau modèle puis à annoncer une performance indépendante.
-
-Le [rapport complet](docs/RAPPORT.md) décrit les sources et les résultats ; l'[audit](docs/AUDIT_CONFORMITE_COURS.md) rapproche le projet du cours.
