@@ -1,0 +1,8 @@
+﻿# Dépendances facultatives pour les expériences de phase 2.
+-r requirements.txt
+scikit-learn>=1.6
+xgboost>=3.0
+lightgbm>=4.0
+catboost>=1.2
+requests>=2.31
+zstandard>=0.23

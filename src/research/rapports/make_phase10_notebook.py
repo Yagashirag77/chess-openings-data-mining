@@ -1,0 +1,16 @@
+"""Notebook of precomputed phase 10 results; never reopens the consumed ECO test."""
+import nbformat as n
+m=n.v4.new_markdown_cell;c=n.v4.new_code_cell
+cells=[m('# Phase 10 — consolidation KDD\n\nProblèmes : comparer les répertoires d’ouverture selon les joueurs et proposer des recommandations descriptives. La tâche de famille ECO finale reste distincte de la prédiction du résultat. Les associations ne sont pas causales.'),
+c("from pathlib import Path\nimport pandas as pd\nfrom IPython.display import display\nR=Path('experiments/phase10')\nprint((R/'PROTOCOLE.md').read_text(encoding='utf-8'))"),
+m('## Qualité et transformation\nLe CSV historique nettoyé est utilisé pour les profils ; les familles ECO, la couleur et la diversité constituent les variables. Les identifiants, le résultat, l’Elo et la cadence ne sont pas utilisés pour déterminer les clusters. La diversité dépend du nombre de parties et les proportions sont redondantes.'),
+c("d=pd.read_csv('outputs/parties_preparees.csv'); print('Dimensions',d.shape,'doublons ID',d.id.duplicated().sum()); display(d.isna().sum().rename('manquants').to_frame()); display(d[['white_rating','black_rating']].describe())"),
+m('## Data Mining non supervisé\nComparaison des représentations, algorithmes et seuils ; silhouette, Calinski-Harabasz, Davies-Bouldin et stabilité sur deux sous-échantillons. Les silhouettes issues de représentations différentes ne mesurent pas exactement la même distance.'),
+c("clusters=pd.read_csv(R/'comparaison_clustering.csv'); display(clusters.sort_values('compromis',ascending=False).head(12)); display(pd.read_csv(R/'caracteristiques_clusters.csv'))"),
+m('## Recommandations et stabilité\nLa méthode prudente pondère la proximité Elo, exige un effectif minimal et classe avec une borne bayésienne plus un bonus de préférence. Son score n’est pas une probabilité de victoire. La comparaison entre quarts temporels ne prouve pas un gain causal.'),
+c("stability=pd.read_csv(R/'stabilite_recommandations.csv');display(stability.groupby(['methode','min_parties'])[['overlap5','jaccard5','variation_taux_lisse']].mean()); from phase10_profiles import recommend_conservative; display(recommend_conservative(d,1600,'white').head())"),
+m('## Classification ECO\nLes candidats utilisent les dix premiers demi-coups seulement. L’entraînement est en août et la sélection en septembre ; octobre est déjà consommé et ne sert pas à régler cette phase. Le candidat n’a pas de nouveau score test.'),
+c("eco=pd.read_csv(R/'candidats_eco_validation.csv');display(eco.sort_values('f1_macro',ascending=False)); display(pd.read_csv(R/'matrice_eco_validation_reference.csv',index_col=0)); display(pd.read_csv(R/'matrice_eco_validation_candidat.csv',index_col=0))"),
+m('## Évaluation et conformité\nLes scores ECO historiques et le modèle Streamlit sont conservés. La validation est exploratoire et un nouveau jeu indépendant est nécessaire pour valider le candidat. Les données Lichess proviennent de préfixes mensuels non représentatifs.'),
+c("print((R/'AUDIT_CONFORMITE_COURS.md').read_text(encoding='utf-8'))")]
+nb=n.v4.new_notebook(cells=cells);nb.metadata.kernelspec={'display_name':'Python 3','language':'python','name':'python3'};n.write(nb,'Chess_Phase10.ipynb')

@@ -1,0 +1,24 @@
+# Environnements et fichiers temporaires
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+*.log
+
+# Jeux volumineux et résultats régénérables
+data/*.csv
+data/*.pgn
+!data/demo_example.pgn
+data/lichess_recent/
+data/nouveau_test_2026_11/
+outputs/
+models/
+experiments/
+*.sqlite3
+*.joblib
+
+# Outils locaux et systèmes
+tools/stockfish/
+.DS_Store
+Thumbs.db
